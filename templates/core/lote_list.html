@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Lotes de Laboratório</h2>
+    <a class="btn btn-primary" href="{% url 'core:lote_create' %}">Novo Lote</a>
+  </div>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Local</th>
+        <th>Envio</th>
+        <th>Prevista</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for lote in lotes %}
+        <tr>
+          <td>{{ lote.codigo }}</td>
+          <td>{{ lote.local.nome }}</td>
+          <td>{{ lote.data_envio|date:'d/m/Y' }}</td>
+          <td>{{ lote.data_prevista|date:'d/m/Y' }}</td>
+          <td>{{ lote.status }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">Nenhum lote cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
