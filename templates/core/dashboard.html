@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Calendários por Local</h2>
+    <div class="btn-group">
+      <a class="btn btn-outline-primary" href="{% url 'core:calendario_triagem_create' %}">Triagem</a>
+      <a class="btn btn-outline-primary" href="{% url 'core:calendario_atendimento_create' %}">Atendimento</a>
+      <a class="btn btn-outline-primary" href="{% url 'core:calendario_entrega_create' %}">Entrega</a>
+    </div>
+  </div>
+  {% for local in locais %}
+    <div class="card mb-4">
+      <div class="card-header bg-secondary text-white">
+        {{ local.nome }} - {{ local.cidade }}/{{ local.estado }}
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4">
+            <h5>Triagem</h5>
+            <ul class="list-unstyled">
+              {% for dia in local.calendarios_triagem.all %}
+                <li>{{ dia.data|date:'d/m/Y' }} {% if dia.equipe %}- {{ dia.equipe.nome }}{% endif %}</li>
+              {% empty %}
+                <li>Sem datas</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5>Atendimento</h5>
+            <ul class="list-unstyled">
+              {% for dia in local.calendarios_atendimento.all %}
+                <li>{{ dia.data|date:'d/m/Y' }} {% if dia.equipe %}- {{ dia.equipe.nome }}{% endif %}</li>
+              {% empty %}
+                <li>Sem datas</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5>Entrega</h5>
+            <ul class="list-unstyled">
+              {% for dia in local.calendarios_entrega.all %}
+                <li>{{ dia.data|date:'d/m/Y' }} {% if dia.atendimento %}- Atendimento {{ dia.atendimento.data|date:'d/m/Y' }}{% endif %}</li>
+              {% empty %}
+                <li>Sem datas</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>Nenhum local cadastrado. Comece pelo fechamento registrando um local.</p>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Pessoas</h2>
+    <a class="btn btn-primary" href="{% url 'core:pessoa_create' %}">Nova Pessoa</a>
+  </div>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>Telefone</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for pessoa in pessoas %}
+        <tr>
+          <td>{{ pessoa.nome }}</td>
+          <td>{{ pessoa.cpf }}</td>
+          <td>{{ pessoa.telefone }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3">Nenhuma pessoa cadastrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

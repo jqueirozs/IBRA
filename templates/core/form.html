@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <h2 class="mb-4">{{ titulo }}</h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a class="btn btn-secondary" href="javascript:history.back()">Cancelar</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

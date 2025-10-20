@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2 class="mb-4">{{ titulo }}</h2>
+  <form method="post" class="row g-3">
+    {% csrf_token %}
+    <div class="col-md-6">
+      <h5>Dados do Atendimento</h5>
+      {{ atendimento_form.as_p }}
+    </div>
+    <div class="col-md-6">
+      <h5>Receita</h5>
+      {{ receita_form.as_p }}
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary" type="submit">Salvar</button>
+      <a class="btn btn-secondary" href="{% url 'core:atendimento_list' %}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

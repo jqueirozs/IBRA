@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Atendimentos</h2>
+    <div>
+      <a class="btn btn-outline-primary" href="{% url 'core:calendario_atendimento_create' %}">Agendar Atendimento</a>
+      <a class="btn btn-primary" href="{% url 'core:atendimento_create' %}">Novo Atendimento</a>
+    </div>
+  </div>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Paciente</th>
+        <th>Local</th>
+        <th>Data</th>
+        <th>Equipe</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for atendimento in atendimentos %}
+        <tr>
+          <td>{{ atendimento.triagem.pessoa.nome }}</td>
+          <td>{{ atendimento.local.nome }}</td>
+          <td>{{ atendimento.data_atendimento|date:'d/m/Y' }}</td>
+          <td>{{ atendimento.equipe }}</td>
+          <td class="table-actions">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'core:ficha_atendimento_pdf' atendimento.id %}">Ficha</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">Nenhum atendimento.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

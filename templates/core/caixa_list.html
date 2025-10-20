@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Financeiro por Equipe</h2>
+    <div>
+      <a class="btn btn-outline-primary" href="{% url 'core:despesa_create' %}">Lançar Despesa</a>
+      <a class="btn btn-primary" href="{% url 'core:caixa_create' %}">Novo Caixa</a>
+    </div>
+  </div>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Equipe</th>
+        <th>Data</th>
+        <th>Saldo Inicial</th>
+        <th>Entradas</th>
+        <th>Saídas</th>
+        <th>Saldo Final</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for caixa in caixas %}
+        <tr>
+          <td>{{ caixa.equipe.nome }}</td>
+          <td>{{ caixa.data|date:'d/m/Y' }}</td>
+          <td>R$ {{ caixa.saldo_inicial }}</td>
+          <td>R$ {{ caixa.entradas }}</td>
+          <td>R$ {{ caixa.saidas }}</td>
+          <td>R$ {{ caixa.saldo_final }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">Nenhum caixa registrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

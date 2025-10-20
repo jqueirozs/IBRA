@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Entregas</h2>
+    <div>
+      <a class="btn btn-outline-primary" href="{% url 'core:calendario_entrega_create' %}">Agendar Entrega</a>
+      <a class="btn btn-primary" href="{% url 'core:entrega_create' %}">Registrar Entrega</a>
+    </div>
+  </div>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Pedido</th>
+        <th>Paciente</th>
+        <th>Data</th>
+        <th>Responsável</th>
+        <th>Valor Recebido</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entrega in entregas %}
+        <tr>
+          <td>#{{ entrega.pedido.id }}</td>
+          <td>{{ entrega.pedido.atendimento.triagem.pessoa.nome }}</td>
+          <td>{{ entrega.data_entrega|date:'d/m/Y' }}</td>
+          <td>{{ entrega.responsavel }}</td>
+          <td>R$ {{ entrega.valor_recebido }}</td>
+          <td class="table-actions">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'core:entrega_pdf' entrega.id %}">Comprovante</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">Nenhuma entrega registrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
